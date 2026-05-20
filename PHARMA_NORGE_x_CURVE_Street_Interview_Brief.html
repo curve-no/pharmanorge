@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Norge × Curve — Street Interview Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Archivo:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --ink: #1a1815;
+    --ink-soft: #4a463f;
+    --ink-mute: #8a8377;
+    --paper: #f4efe6;
+    --paper-2: #ece5d8;
+    --card: #fbf8f2;
+    --line: #d8cfbf;
+    --line-soft: #e4dccd;
+    --ch: #2d4a2b;      /* Collagen green */
+    --ch-soft: #e7ede4;
+    --ch-tint: #f0f4ee;
+    --as: #9c4a1a;      /* ArtroShield rust */
+    --as-soft: #f3e5da;
+    --as-tint: #f8efe7;
+    --warn: #b0492a;
+    --warn-bg: #f7e7e1;
+    --gold: #b08530;
+    --shadow: 0 1px 2px rgba(26,24,21,.04), 0 8px 24px rgba(26,24,21,.06);
+    --shadow-lg: 0 2px 4px rgba(26,24,21,.06), 0 16px 48px rgba(26,24,21,.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: 'Archivo', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(156,74,26,.04), transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(45,74,43,.04), transparent 40%);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ STICKY NAV ============ */
+  .topnav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(244,239,230,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 8px;
+    height: 60px; overflow-x: auto; scrollbar-width: none;
+  }
+  .topnav-inner::-webkit-scrollbar { display: none; }
+  .topnav .brand {
+    font-family: 'Fraunces', serif; font-weight: 900; font-size: 17px;
+    white-space: nowrap; margin-right: 12px; letter-spacing: -.02em;
+  }
+  .topnav a {
+    text-decoration: none; color: var(--ink-soft);
+    font-size: 12.5px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; white-space: nowrap;
+    padding: 6px 12px; border-radius: 100px; transition: all .18s;
+  }
+  .topnav a:hover { background: var(--paper-2); color: var(--ink); }
+
+  /* ============ HERO ============ */
+  .hero { padding: 64px 0 40px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(44px, 8vw, 88px); line-height: .95;
+    letter-spacing: -.03em; margin-bottom: 8px;
+  }
+  .hero h1 .accent {
+    font-style: italic;
+    background: linear-gradient(100deg, var(--ch) 40%, var(--as) 60%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .lead {
+    font-size: 18px; color: var(--ink-soft); max-width: 620px;
+    margin-top: 24px; line-height: 1.6;
+  }
+
+  /* ============ STAT ROW ============ */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin: 40px 0 24px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .stat .num {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: 52px; line-height: 1; letter-spacing: -.02em;
+  }
+  .stat .lbl {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-mute); margin-top: 10px;
+  }
+
+  /* ============ INFO TABLE ============ */
+  .infogrid {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .inforow {
+    display: grid; grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .inforow:last-child { border-bottom: none; }
+  .inforow .k {
+    padding: 13px 22px; color: var(--ink-mute); font-size: 14px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .inforow .v { padding: 13px 22px; font-weight: 600; font-size: 14.5px; }
+  .hero-note {
+    font-size: 13.5px; color: var(--ink-mute); font-style: italic;
+    line-height: 1.6; padding: 4px 2px;
+  }
+
+  /* ============ SECTION ============ */
+  section { padding: 48px 0 8px; scroll-margin-top: 72px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+  .sec-num {
+    font-family: 'Fraunces', serif; font-weight: 900; font-size: 26px;
+    letter-spacing: -.02em;
+  }
+  .sec-name {
+    font-size: 13px; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .sec-title {
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: 34px; letter-spacing: -.02em; margin: 24px 0 14px;
+    line-height: 1.1;
+  }
+  .sec-sub {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 21px;
+    margin: 28px 0 10px; letter-spacing: -.01em;
+  }
+  p.body { margin-bottom: 14px; color: var(--ink-soft); max-width: 760px; }
+  p.body strong { color: var(--ink); font-weight: 700; }
+
+  /* ============ CALLOUT ============ */
+  .callout {
+    background: var(--paper-2); border-radius: 12px;
+    padding: 20px 22px; margin: 18px 0;
+    border-left: 4px solid var(--ink);
+  }
+  .callout.green { background: var(--ch-tint); border-left-color: var(--ch); }
+  .callout.rust  { background: var(--as-tint); border-left-color: var(--as); }
+  .callout.warn  { background: var(--warn-bg); border-left-color: #b0492a; }
+  .callout .ctitle {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 8px; color: var(--ink);
+  }
+  .callout.green .ctitle { color: var(--ch); }
+  .callout.rust .ctitle, .callout.warn .ctitle { color: var(--as); }
+  .callout p { color: var(--ink-soft); font-size: 14.5px; }
+  .callout p + p { margin-top: 8px; }
+
+  /* ============ TIMELINE ============ */
+  .timeline { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+  .tl-row {
+    display: grid; grid-template-columns: 150px 1fr; gap: 0;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .tl-time {
+    background: var(--ink); color: var(--paper);
+    padding: 18px 20px; font-weight: 700; font-size: 14px;
+    display: flex; align-items: flex-start;
+  }
+  .tl-body { padding: 16px 22px; }
+  .tl-body .tl-h { font-weight: 700; margin-bottom: 4px; font-size: 15px; }
+  .tl-body p { font-size: 14px; color: var(--ink-soft); }
+
+  /* ============ STEPS ============ */
+  .step {
+    display: grid; grid-template-columns: 64px 1fr; gap: 8px;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .step .sn {
+    font-family: 'Fraunces', serif; font-weight: 900; font-size: 30px;
+    color: var(--ink); line-height: 1;
+  }
+  .step .sh { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .step p { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 8px; }
+  .quote {
+    background: var(--card); border-left: 3px solid var(--ink-mute);
+    padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 10px 0;
+    font-style: italic; color: var(--ink); font-size: 14.5px;
+  }
+  .quote.green { border-left-color: var(--ch); }
+  .quote.rust { border-left-color: var(--as); }
+  .sub-lbl {
+    font-size: 11px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-soft);
+    margin: 12px 0 4px;
+  }
+
+  /* ============ GRID CARDS ============ */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .minicard {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .minicard h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .minicard p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* ============ PRIORITY / BULLET LIST ============ */
+  ul.clean { list-style: none; margin: 14px 0; }
+  ul.clean li {
+    padding: 9px 0 9px 26px; position: relative; font-size: 14.5px;
+    color: var(--ink-soft); border-bottom: 1px solid var(--line-soft);
+  }
+  ul.clean li:last-child { border-bottom: none; }
+  ul.clean li::before {
+    content: "›"; position: absolute; left: 4px; top: 8px;
+    color: var(--ink-mute); font-weight: 700; font-size: 17px;
+  }
+  ul.clean.green li::before { color: var(--ch); }
+  ul.clean.rust li::before { color: var(--as); }
+  ul.clean li strong { color: var(--ink); }
+
+  /* ============ INGREDIENT TABLE ============ */
+  .ingr {
+    width: 100%; border-collapse: collapse; margin: 16px 0;
+    background: var(--card); border-radius: 12px; overflow: hidden;
+    box-shadow: var(--shadow); font-size: 14px;
+  }
+  .ingr thead th {
+    background: var(--ink); color: var(--paper);
+    text-align: left; padding: 12px 16px; font-size: 11px;
+    font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .ingr td { padding: 13px 16px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  .ingr tr:last-child td { border-bottom: none; }
+  .ingr td:first-child { font-weight: 700; width: 26%; }
+  .ingr td:nth-child(2) { color: var(--ink-soft); width: 32%; font-size: 13.5px; }
+  .ingr td:nth-child(3) { color: var(--ink-soft); }
+  .ingr a { color: var(--as); }
+
+  /* ============ BRAND DIVIDER ============ */
+  .brand-divider { padding: 56px 0 8px; }
+  .bd-eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .2em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .bd-eyebrow.green { color: var(--ch); }
+  .bd-eyebrow.rust { color: var(--as); }
+  .bd-title {
+    font-family: 'Fraunces', serif; font-weight: 900;
+    font-size: clamp(40px, 7vw, 72px); line-height: .95;
+    letter-spacing: -.03em;
+  }
+  .bd-meta {
+    font-size: 15px; color: var(--ink-soft); margin-top: 12px;
+    padding-bottom: 16px; border-bottom: 3px solid;
+  }
+  .bd-meta.green { border-color: var(--ch); }
+  .bd-meta.rust { border-color: var(--as); }
+
+  /* ============ OVERVIEW TABLE ============ */
+  .ovt { width: 100%; border-collapse: collapse; margin: 16px 0;
+    background: var(--card); border-radius: 12px; overflow: hidden;
+    box-shadow: var(--shadow); font-size: 14px; }
+  .ovt thead th {
+    background: var(--ink); color: var(--paper); text-align: left;
+    padding: 12px 16px; font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .ovt td { padding: 13px 16px; border-bottom: 1px solid var(--line-soft); }
+  .ovt tr:last-child td { border-bottom: none; }
+  .ovt td:first-child { font-weight: 800; font-family: 'Fraunces',serif; width: 8%; }
+  .ovt td:nth-child(2) { font-weight: 700; width: 32%; }
+  .ovt td:nth-child(3) { color: var(--ink-soft); }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    letter-spacing: .06em; padding: 3px 9px; border-radius: 100px;
+  }
+  .badge.tofu { background: #e8eef3; color: #2c5066; }
+  .badge.mofu { background: #efeae0; color: #7a5a1a; }
+  .badge.bofu { background: var(--as-soft); color: var(--as); }
+
+  /* ============ CONCEPT (collapsible) ============ */
+  .concept {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; margin: 14px 0; overflow: hidden;
+    box-shadow: var(--shadow); transition: box-shadow .2s;
+  }
+  .concept[open] { box-shadow: var(--shadow-lg); }
+  .concept summary {
+    list-style: none; cursor: pointer; padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    position: relative; user-select: none;
+  }
+  .concept summary::-webkit-details-marker { display: none; }
+  .concept[data-brand="ch"] { border-left: 5px solid var(--ch); }
+  .concept[data-brand="as"] { border-left: 5px solid var(--as); }
+  .c-knum {
+    font-family: 'Fraunces', serif; font-weight: 900; font-size: 26px;
+    line-height: 1; min-width: 54px; letter-spacing: -.02em;
+  }
+  .concept[data-brand="ch"] .c-knum { color: var(--ch); }
+  .concept[data-brand="as"] .c-knum { color: var(--as); }
+  .c-headmain { flex: 1; }
+  .c-name {
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px;
+    letter-spacing: -.01em; line-height: 1.1;
+  }
+  .c-meta { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+  .c-chev {
+    width: 26px; height: 26px; flex-shrink: 0; position: relative;
+    transition: transform .25s;
+  }
+  .c-chev::before, .c-chev::after {
+    content: ""; position: absolute; top: 12px; width: 12px; height: 2.4px;
+    background: var(--ink-soft); border-radius: 2px;
+  }
+  .c-chev::before { left: 2px; transform: rotate(45deg); }
+  .c-chev::after { right: 2px; transform: rotate(-45deg); }
+  .concept[open] .c-chev { transform: rotate(180deg); }
+
+  .c-body { padding: 4px 24px 26px; }
+  .c-body .divider { height: 1px; background: var(--line-soft); margin: 0 0 18px; }
+
+  /* hook + cta highlight strip */
+  .hookcta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 22px; }
+  .hc {
+    border-radius: 12px; padding: 16px 18px; position: relative;
+  }
+  .hc.hook { background: linear-gradient(135deg, #fbf6ec, #f6efe0); border: 1px solid var(--line); }
+  .hc.cta  { background: var(--ink); color: var(--paper); }
+  .hc .hc-lbl {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 8px; display: flex;
+    align-items: center; gap: 7px;
+  }
+  .hc.hook .hc-lbl { color: var(--gold); }
+  .hc.cta .hc-lbl { color: #c9a86a; }
+  .hc .hc-icon { font-size: 14px; }
+  .hc p { font-size: 14.5px; line-height: 1.5; font-style: italic; }
+  .hc.cta p { color: #f0e9da; }
+  .hc .stage { font-style: normal; font-size: 12px; color: var(--ink-mute); display:block; margin-top:6px; }
+
+  .c-section { margin: 18px 0; }
+  .c-lbl {
+    font-size: 11px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .concept[data-brand="ch"] .c-lbl { color: var(--ch); }
+  .concept[data-brand="as"] .c-lbl { color: var(--as); }
+  .c-section p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 6px; }
+  .qlist { list-style: none; }
+  .qlist li {
+    padding: 6px 0 6px 22px; position: relative; font-style: italic;
+    font-size: 14.5px; color: var(--ink);
+  }
+  .qlist li::before {
+    content: "»"; position: absolute; left: 0; top: 6px; font-style: normal;
+    font-weight: 700;
+  }
+  .concept[data-brand="ch"] .qlist li::before { color: var(--ch); }
+  .concept[data-brand="as"] .qlist li::before { color: var(--as); }
+  .qgroup-lbl {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink); margin: 12px 0 2px;
+  }
+  .want { list-style: none; }
+  .want li {
+    padding: 7px 0 7px 24px; position: relative; font-size: 14.5px;
+    color: var(--ink-soft); border-bottom: 1px solid var(--line-soft);
+  }
+  .want li:last-child { border-bottom: none; }
+  .want li::before {
+    content: "›"; position: absolute; left: 6px; top: 6px; font-weight: 700;
+  }
+  .concept[data-brand="ch"] .want li::before { color: var(--ch); }
+  .concept[data-brand="as"] .want li::before { color: var(--as); }
+  .extra {
+    background: var(--paper-2); border-radius: 10px; padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .extra .ex-lbl {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-soft); margin-bottom: 5px;
+  }
+  .extra p { font-size: 13.5px; color: var(--ink-soft); }
+
+  /* controls */
+  .concept-controls { display: flex; gap: 10px; margin: 16px 0 4px; }
+  .ctrl-btn {
+    font-family: 'Archivo', sans-serif; font-size: 12.5px; font-weight: 600;
+    letter-spacing: .03em; padding: 8px 16px; border-radius: 100px;
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--ink-soft); cursor: pointer; transition: all .18s;
+  }
+  .ctrl-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* footer */
+  footer {
+    margin-top: 64px; padding: 36px 0 56px; border-top: 1px solid var(--line);
+    text-align: center; color: var(--ink-mute); font-size: 13px; font-style: italic;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: 1fr; }
+    .grid2 { grid-template-columns: 1fr; }
+    .hookcta { grid-template-columns: 1fr; }
+    .inforow { grid-template-columns: 130px 1fr; }
+    .tl-row { grid-template-columns: 110px 1fr; }
+    .ingr, .ovt { font-size: 12.5px; }
+    .ingr td, .ovt td { padding: 10px 11px; }
+    .topnav .brand { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ STICKY NAV ============ -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">PN × Curve</span>
+    <a href="#brief">Brief</a>
+    <a href="#dag">Dagen</a>
+    <a href="#approach">Approach</a>
+    <a href="#sjekkliste">Sjekkliste</a>
+    <a href="#collagen">Collagen</a>
+    <a href="#artroshield">ArtroShield</a>
+    <a href="#props">Props</a>
+    <a href="#etter">Etter</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="eyebrow">Pharma Norge × Curve · Street Interview</div>
+    <h1>Gateintervju for<br><span class="accent">AS &amp; CH.</span></h1>
+    <p class="lead">Én dag, to tilskudd, 14 unike videoer. Vi møter hundeeiere og seniorer der de allerede er — i parken, på tur, med hunden ved siden av — og bygger ekte samtaler rundt symptomer de kjenner igjen. Resultatet er content som ikke føles som reklame.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="num">14</div><div class="lbl">Videoer totalt</div></div>
+      <div class="stat"><div class="num">7 + 7</div><div class="lbl">Collagen + ArtroShield</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Innspillingsdag</div></div>
+    </div>
+
+    <div class="infogrid">
+      <div class="inforow"><div class="k">Skaper</div><div class="v">Sigbjørn</div></div>
+      <div class="inforow"><div class="k">Kameramann</div><div class="v">Amund</div></div>
+      <div class="inforow"><div class="k">Innspillingsdag</div><div class="v">09:00–14:00</div></div>
+      <div class="inforow"><div class="k">Collagen for Hund</div><div class="v">09:15–11:00 · 7 videoer</div></div>
+      <div class="inforow"><div class="k">ArtroShield</div><div class="v">11:30–14:00 · 7 videoer</div></div>
+      <div class="inforow"><div class="k">Lokasjon</div><div class="v">Oslo · Frognerparken</div></div>
+    </div>
+    <p class="hero-note">Denne briefen dekker hele dagen — Collagen for Hund (del 1) og ArtroShield (del 2). Felles approach, sjekkliste og stack-strategi gjelder begge merker. Konsepter og produktbro skifter ved 11:30.</p>
+  </header>
+
+  <!-- ============ 01 OM BRIEFEN ============ -->
+  <section id="brief">
+    <div class="sec-head"><span class="sec-num">01</span><span class="sec-name">Om briefen</span></div>
+    <h2 class="sec-title">Hva vi lager og hvorfor</h2>
+    <p class="body">Dette er en kombinert innspillingsdag for Pharma Norge — som eier både <strong>Collagen for Hund</strong> og <strong>ArtroShield</strong>. Hele dagen er 09:00–14:00. Collagen filmes 09:15–11:00, og ArtroShield etter en kort pause fra 11:30–14:00.</p>
+    <p class="body">Sigbjørn har <strong>1 time 45 minutter per merke</strong> — målet er 7 ferdige videoer fra hver halvdel. Det er stramt. Derfor er prioritering og stacking helt avgjørende: vi har 4–6 konsepter å velge mellom per merke, men Sigbjørn skal ikke prøve å filme alle. Han skal <strong>lese hver person raskt og velge det konseptet han har mest tro på passer akkurat den personen, basert på svarene deres</strong>.</p>
+
+    <h3 class="sec-sub">Hva er en unik video</h3>
+    <p class="body">En unik video er enten <strong>samme konsept på flere ulike personer</strong>, <strong>ulike konsepter på samme person</strong>, eller en kombinasjon av begge. Det er ikke et krav at hvert intervju er et nytt konsept — vi kan stacke flere konsepter på samme person når det føles naturlig, og bruke samme konsept på flere personer for variasjon.</p>
+
+    <div class="callout">
+      <div class="ctitle">Smart stacking — eksempel</div>
+      <p>Sigbjørn snakker med en eldre dame med en eldre hund. Først kjører han Fryktsonen (Collagen K2) om ledd og alder. Når hun virker engasjert, glir han over i Trick for Treat ved å spørre om hunden kan triks. Da har vi <strong>materiale til to ulike videoer fra samme person</strong> — én emosjonell, én leken. På 1t 45min er stacking måten vi når 7 videoer på.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 INNSPILLINGSDAG ============ -->
+  <section id="dag">
+    <div class="sec-head"><span class="sec-num">02</span><span class="sec-name">Innspillingsdag</span></div>
+    <h2 class="sec-title">Slik ser dagen ut</h2>
+    <p class="body">Hele dagen er én samlet innspilling. Collagen først, ArtroShield etter en kort pause hvor Sigbjørn også bytter genser så han ikke ser identisk ut i begge halvdelene.</p>
+
+    <div class="timeline">
+      <div class="tl-row"><div class="tl-time">09:00–09:15</div><div class="tl-body"><div class="tl-h">Oppstart</div><p>Oppmøte, kort briefing, klargjøre props (Collagen-bokser, printet plakat, FaceTime-samtykkeskjemaer). Sigbjørn varmer opp.</p></div></div>
+      <div class="tl-row"><div class="tl-time">09:15–11:00</div><div class="tl-body"><div class="tl-h">Collagen for Hund · 7 videoer</div><p>Sigbjørn jobber i Frognerparken hele perioden. Stopper hundeeiere, leser dem, velger konsept ut fra hva han ser. Sikter på 6–8 intervjuer for å lande 7 ferdige videoer via stacking.</p></div></div>
+      <div class="tl-row"><div class="tl-time">11:00–11:30</div><div class="tl-body"><div class="tl-h">Skifte</div><p>Pause, skifte mellom merker. Sigbjørn bytter genser. Bytte ut Collagen-props med ArtroShield-props (eggebøtte, ekte egg, ArtroShield-bokser). Kort gjennomgang av hva som mangler.</p></div></div>
+      <div class="tl-row"><div class="tl-time">11:30–14:00</div><div class="tl-body"><div class="tl-h">ArtroShield · 7 videoer</div><p>Samme park, samme tilnærming — men nye konsepter, ny målgruppe. ArtroShield retter seg mot seniorer (55+) og voksne barn av seniorer. Konseptene er ledd-fokuserte, med eggeskallmembran som rød tråd.</p></div></div>
+    </div>
+
+    <h3 class="sec-sub">Lokasjon</h3>
+    <p class="body">Vi holder oss rundt <strong>Frognerparken hele dagen</strong>. Med så stramt tidsvindu kan vi ikke flytte mellom soner — vi mister 15–20 minutter per skifte. Frognerparken har høyest hundetetthet i Oslo på formiddagen, varierte aldersgrupper (også mange seniorer på formiddagsturer), og nok størrelse til at vi kan flytte oss innenfor parken hvis ett område føles brukt opp.</p>
+    <ul class="clean">
+      <li><strong>Hovedstien fra Majorstuen-inngangen</strong> — høy gjennomfartstrafikk, både hundeeiere og seniorer.</li>
+      <li><strong>Området rundt Monolitten</strong> — eiere og seniorer tar ofte pause her, mer tid til samtale.</li>
+      <li><strong>Gressplenene mot vest</strong> — eiere som lar hunden løpe fritt, mer avslappet tone.</li>
+    </ul>
+
+    <div class="callout">
+      <div class="ctitle">Kameramannens jobb</div>
+      <p>Filme alt — også samtalene som ikke nødvendigvis blir ferdig content. Ofte er det mellomklippene (eieren som ler, hunden som titter opp, senioren som stopper opp og tenker) som blir gull i redigering. Plante seg 1,5–2 meter unna, ikke direkte foran personen — det føles mindre konfronterende.</p>
+    </div>
+  </section>
+
+  <!-- ============ 03 APPROACH ============ -->
+  <section id="approach">
+    <div class="sec-head"><span class="sec-num">03</span><span class="sec-name">Approach</span></div>
+    <h2 class="sec-title">Hvordan vi stopper folk</h2>
+    <p class="body">Dette er den viktigste delen av briefen. Et godt konsept feiler hvis vi ikke får folk til å stoppe, og vi har sett før at uerfarne kreatører og kameramenn sliter med denne delen. Følg denne strukturen før alle konsepter og til begge tilskudd. Denne delen gjør at de er åpne og klare før man starter selve konseptet, og <strong>denne delen med approach skal IKKE filmes</strong>, da det gjør at folk blir mer defensive. Forsøk gjerne å skjule kamera så godt som mulig mens skaper går fram for å snakke med dem.</p>
+
+    <div class="step">
+      <div class="sn">01</div>
+      <div>
+        <div class="sh">Approach — vær ydmyk, kort, og rett på sak</div>
+        <p>Gå rett bort til personen, vennlig og rolig. Bruk denne åpningen:</p>
+        <div class="quote">Unnskyld, kunne jeg stilt deg et raskt spørsmål? Hei, jeg heter Sigbjørn og jeg jobber med [Collagen for Hund / ArtroShield] — vi er ute og snakker med [hundeeiere / folk over en viss alder] på gata. Lurer på om jeg kan stille deg et par korte spørsmål om [hunden din / hverdagen din].</div>
+        <p>Ikke la personen stå og vente på hva som skjer. Putt tanken i hodet på dem med en gang. Hvis du nøler eller mumler, mister du dem. To minutter, det er alt vi ber om.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sn">02</div>
+      <div>
+        <div class="sh">Senk barrieren umiddelbart — gi dem en gulrot</div>
+        <p>Bruk en av disse tre — velg ut fra hvordan personen oppfører seg.</p>
+        <div class="sub-lbl">Standard (A)</div>
+        <div class="quote">Vi snakker bare veldig lett sammen — hvis du ikke liker svarene dine eller ikke vil at det skal brukes i reklame, så sletter vi det bare etterpå. Det er HELT opp til deg.</div>
+        <div class="sub-lbl">Skeptiker (B)</div>
+        <div class="quote">Helt nydelig — hvis du ikke er komfortabel med svarene, så sletter vi det bare etterpå.</div>
+        <div class="sub-lbl">Hvis de spør hva tjenesten er (C)</div>
+        <div class="quote">I dag er vi ute og filmer noen intervjuer på gata som skal brukes på sosiale medier. Hvis du ikke liker svarene dine eller blir ukomfortabel, så sletter vi det bare. Det er helt ufarlig, og vi stiller bare veldig lette, vanlige spørsmål.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sn">03</div>
+      <div>
+        <div class="sh">Les personen — er garden oppe eller nede?</div>
+        <p>Etter du har stilt spørsmålet, følg med på personen. Er de skeptiske? Stirrer de på kamera? Står de stivt? Da må Sigbjørn være sensitiv og ikke presse. Eller virker de avslappet og engasjerte? Da er det grønt lys for å gå dypere. Hvis personen begynner å si <em>«hmm, jaaa, jeg vet ikke…»</em> midt i intervjuet — bryt inn vennlig:</p>
+        <div class="quote">Du, hvis du ikke føler deg komfortabel med svarene, så er det helt trygt, vi sletter bare opptaket etterpå.</div>
+        <p>Da senker du garden deres med en gang.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sn">04</div>
+      <div>
+        <div class="sh">Plant produktintroduksjonen med fokus på tillit</div>
+        <p>Når du skal bro fra spørsmål til produkt: <strong>forklar tjenesten med fokus på løsning, ikke salg</strong>. Naturlige setninger:</p>
+        <div class="sub-lbl" style="color:var(--ch)">Collagen for Hund</div>
+        <div class="quote green">Det vi gjør, er at vi hjelper hundeeiere med å hjelpe hundens tarm, som ofte kan være grunnen til mye slitsomme uvaner hunden har. Det er det Collagen for Hund er laget for å hjelpe med.</div>
+        <div class="sub-lbl" style="color:var(--as)">ArtroShield</div>
+        <div class="quote rust">Det vi gjør, er at vi snakker med folk om hvordan de holder seg i form med årene. Mange merker at leddene ikke føles like lette som før, og det finnes faktisk noe naturlig man kan ta for å støtte leddene over tid — det er det ArtroShield handler om.</div>
+        <p>Aldri start salgsmodus. Hold deg i samtaletonen.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="sn">05</div>
+      <div>
+        <div class="sh">Husk — ikke la pausene være lange</div>
+        <p>Ikke la personen stå med spørsmålet hengende i lufta og vente på neste setning. Hvis du venter, blir det stillhet, og stillhet føles ubehagelig på gata. Hold tempoet oppe — du har <strong>2 minutter</strong>, det er det vi trenger. Hvis det går dårlig, sletter vi det. Hvis det går bra, har vi gull.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 SJEKKLISTE ============ -->
+  <section id="sjekkliste">
+    <div class="sec-head"><span class="sec-num">04</span><span class="sec-name">Sjekkliste under opptak</span></div>
+    <h2 class="sec-title">Det dere må ha kontroll på</h2>
+    <p class="body">Dette er sjekklisten kameramannen og Sigbjørn må gå gjennom løpende på dagen. Ikke vent til etter et intervju er ferdig med å notere — gjør det fortløpende. Med 1t 45min per merke er det null margin for å re-skyte glemte vinkler. Vi har sett før at uten denne kontrollen ender man opp med duplikater og hull i materialet.</p>
+
+    <div class="grid2">
+      <div class="minicard"><h4>Noter spørsmål stilt</h4><p>Hvilke startspørsmål og midspørsmål ble brukt? Noter per intervju — så vi ikke gjentar oss på samme person eller spilte inn samme vinkel for mange ganger.</p></div>
+      <div class="minicard"><h4>1 person per vinkel minimum</h4><p>Hvert konsept som filmes må gi minst 1 ferdig brukbart intervju. Med 1t 45min er det ikke realistisk å filme alle konseptene — Sigbjørn velger 3–4 ut fra hvem han møter.</p></div>
+      <div class="minicard"><h4>Noter «wow»-momenter</h4><p>Hvis personen sier noe genuint overrasket eller emosjonelt — marker tiden. Det er det vi vil bruke som hook i klipping.</p></div>
+      <div class="minicard"><h4>Husk B-roll</h4><p>Klipp av hunden alene. Eieren som klør hunden. Senioren som ler eller stopper opp og tenker. Egg som knekkes. Membranen i nærbilde. Disse trenger vi for å klippe mellom samtale-momentene.</p></div>
+      <div class="minicard"><h4>Samtykke for oppfølging</h4><p>Hvis Sigbjørn tilbyr 60-dagers FaceTime-oppfølging (Collagen K6), samle inn navn, telefon, samtykke. Bruk skjemaet i mappen — ikke gjør det muntlig.</p></div>
+      <div class="minicard"><h4>Hold klokken</h4><p>Sigbjørn må være ferdig 11:00 (Collagen) og 14:00 (ArtroShield). Kameramannen passer tiden — gir advarsel ved 30 og 10 min igjen så vi ikke stjeler tid fra neste halvdel.</p></div>
+    </div>
+
+    <h3 class="sec-sub">Stack-strategien</h3>
+    <p class="body">Når du har en god samtale med en person som er engasjert, prøv å hente flere konsepter ut av samme person.</p>
+    <div class="sub-lbl" style="color:var(--ch)">Collagen for Hund</div>
+    <ul class="clean green">
+      <li>Eldre hund + kløe → start Scratching Detective (K1), gli over i Fryktsonen (K2).</li>
+      <li>Eier tar kollagen selv → kjør Kollagen for mennesker (K5), gli over i Trick for Treat (K4) hvis hunden er leken.</li>
+      <li>Åpen og engasjert eier → tilby FaceTime-pipeline (K6) som avsluttende.</li>
+    </ul>
+    <div class="sub-lbl" style="color:var(--as)">ArtroShield</div>
+    <ul class="clean rust">
+      <li>Senior på tur → start Gå tur med meg (K1), gli over i Hva har du prøvd? (K4) underveis.</li>
+      <li>Senior som virker engasjert → tilby Eggeskall-utfordringen (K2) som demo-moment.</li>
+      <li>Voksent barn (25–40) av en senior → kjør Datter/sønn-konseptet (K3).</li>
+    </ul>
+
+    <div class="callout">
+      <div class="ctitle">Husk</div>
+      <p>Vi trenger ikke filme 14 helt separate personer. Vi trenger <strong>14 unike videoer</strong> — 7 per merke. Det er en stor forskjell. Med smart stacking kan dere lande dagen på 6–10 personer totalt på tvers av begge halvdelene.</p>
+    </div>
+  </section>
+
+  <!-- ============ DEL 1 COLLAGEN ============ -->
+  <div class="brand-divider" id="collagen">
+    <div class="bd-eyebrow green">Del 1 · 09:15–11:00</div>
+    <div class="bd-title">Collagen for Hund</div>
+    <div class="bd-meta green">7 unike videoer · 6 konsepter · hundeeiere</div>
+  </div>
+
+  <section style="padding-top:28px">
+    <h3 class="sec-sub" style="margin-top:0">Prioritering når tiden er knapp</h3>
+    <p class="body">De 6 konseptene gir Sigbjørn fleksibilitet til å lese hver eier riktig — ikke en sjekkliste han må gjennom. Når han stopper en eier, skal han velge på sekunder:</p>
+    <ul class="clean green">
+      <li><strong>Eldre eier med eldre hund?</strong> → K2 Fryktsonen.</li>
+      <li><strong>Eier med kløende / poteslikkende hund?</strong> → K1 Scratching Detective.</li>
+      <li><strong>Eier med leken hund som kan triks?</strong> → K4 Trick for Treat.</li>
+      <li><strong>Eier som virker selvbevisst og helse-orientert?</strong> → K5 Kollagen for mennesker.</li>
+      <li><strong>Eier som virker konkurranseinnstilt og engasjert?</strong> → K3 2 Riktig = Gratis Pakke.</li>
+      <li><strong>Eier som er virkelig interessert og åpen?</strong> → Tilby K6 FaceTime-pipeline som tillegg.</li>
+    </ul>
+
+    <h3 class="sec-sub">Det vi vet fungerer i kontoen</h3>
+    <ul class="clean green">
+      <li><strong>Tarmhelse som root cause</strong> — kobling fra ytre symptomer (kløe, poteslikking, røde prikker) til tarmflora og immunforsvar. Sterkeste vinkel i kontoen.</li>
+      <li><strong>Hard symptom som åpning</strong> — kløe og poteslikking konverterer best fordi nesten alle hundeeiere har sett det.</li>
+    </ul>
+
+    <h3 class="sec-sub">De 6 konseptene</h3>
+    <p class="body">Vi har valgt en miks av symptom-drevne, emosjonelle, lekne og BOFU-konsepter slik at vi treffer hundeeiere på ulike awareness-nivåer. Hvert konsept har 2–3 startspørsmål for å åpne samtalen, og 2–3 midspørsmål som bygger broen til produktet. Spørsmålene er <strong>retningslinjer, ikke skript</strong>. Sigbjørn skal følge samtalens flyt naturlig.</p>
+    <table class="ovt">
+      <thead><tr><th>#</th><th>Konsept</th><th>Vinkel</th><th>Awareness</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scratching Detective</td><td>Symptom → root cause</td><td><span class="badge mofu">MOFU</span></td></tr>
+        <tr><td>2</td><td>Fryktsonen</td><td>Senior ledd + emosjonell</td><td><span class="badge bofu">BOFU</span></td></tr>
+        <tr><td>3</td><td>2 Riktig = Gratis Pakke</td><td>Quiz challenge</td><td><span class="badge mofu">MOFU</span></td></tr>
+        <tr><td>4</td><td>Trick for Treat</td><td>Taste test + lek</td><td><span class="badge tofu">TOFU</span></td></tr>
+        <tr><td>5</td><td>Kollagen for mennesker</td><td>Bridge via familiær</td><td><span class="badge tofu">TOFU</span></td></tr>
+        <tr><td>6</td><td>30 Dagers FaceTime</td><td>Testimonial pipeline</td><td><span class="badge bofu">BOFU</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec-sub">Ingredienser — CFH</h3>
+    <p class="body">Tabell over de viktigste ingrediensene du kan se over før hvert konsept, så du har noe å prate om om du blir spurt om innholdet og hva det hjelper mot.</p>
+    <table class="ingr">
+      <thead><tr><th>Ingrediens</th><th>Hva det er</th><th>Viktigste fordel å snakke om</th></tr></thead>
+      <tbody>
+        <tr><td>Udenaturert kollagen type II</td><td>Spesialform av kollagen (20–60 mg daglig etter vekt)</td><td>Støtter brusk og normal leddfunksjon — bra for bevegelighet, særlig hos eldre hunder</td></tr>
+        <tr><td>Norsk lakseolje</td><td>Jomfru lakseolje rik på omega-3 (EPA/DHA)</td><td>Gir blank, sunn pels, mindre flass, og støtter hud og poter</td></tr>
+        <tr><td>Probiotika</td><td>Gode tarmbakterier (Bifidobacterium og Lactobacillus)</td><td>Balanserer tarmfloraen — root cause-koblingen til kløe, poteslikking og irritert hud</td></tr>
+        <tr><td>Curcumin (Curcumin C3®)</td><td>Virkestoff fra gurkemeie</td><td>Naturlig betennelsesdempende støtte — bidrar til ledd- og immunbalanse</td></tr>
+      </tbody>
+    </table>
+
+    <div class="concept-controls">
+      <button class="ctrl-btn" data-expand="ch">Åpne alle konsepter</button>
+      <button class="ctrl-btn" data-collapse="ch">Lukk alle</button>
+    </div>
+
+    <!-- CH CONCEPTS -->
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K1</span>
+        <span class="c-headmain"><span class="c-name">Scratching Detective</span><span class="c-meta">Symptom → root cause · MOFU · 60–90s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"Hvis hunden din klør seg, slikker poter eller har irritert hud — så kan problemet være fra innsiden i tarmen. Det er det vi skal ut og snakke med hundeeiere om i dag."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var utrolig mange hundeeiere som ikke visste at tarmhelsen til hunden deres kunne være i ubalanse. Støtt tarmhelsen til din hund i dag du også med en GRATIS* prøvepakke i dag."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Kløe, poteslikking, hoderistring, irritert hud, lav energi — og at alt dette kan starte i tarmen.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Søt hund — er det jente eller gutt?</li><li>Hvor gammel er han/hun?</li><li>Hvilken rase er det?</li><li>Hvor ofte er dere ute og går?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Klør hun seg mye? Slikker poter?</li><li>Hva har du prøvd for å hjelpe henne med det? (de svarer kanskje sjampo, kremer)</li><li>Vet du hva som faktisk forårsaker den kløingen?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Sigbjørn forklarer at 80 % av immuncellene til hunder ligger i tarmen, og at ubalansert tarmflora ofte er den faktiske årsaken til kløe, poteslikking og irritert hud.</p>
+          <ul class="qlist"><li>Har du hørt om kollagen laget for hunder?</li></ul>
+          <p>→ walkthrough av Type II-kollagen, probiotika, norsk lakseolje og ingrediensene i Collagen for Hund.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Eieren som bekrefter at hunden klør / slikker poter / har røde prikker.</li><li>Eieren som lister opp hva de har prøvd (sjampoer, salver, allergitest).</li><li>Aha-momentet når Sigbjørn forklarer tarm-koblingen — den reaksjonen er hooket.</li></ul></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K2</span>
+        <span class="c-headmain"><span class="c-name">Fryktsonen</span><span class="c-meta">Senior ledd + emosjonell · BOFU · 60–90s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"Begynner hunden din å bli litt eldre? Da er det ekstra viktig å følge med på leddhelsen deres. La oss se hvordan det står til med hundene her i Oslo."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var tydelig at mange ikke helt visste hva de kunne gjøre for å støtte leddene til hunden sin. Akkurat nå kan du prøve Collagen risikofritt i minst 45 dager."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Ledd, mobilitet, valpenergi, og hvor mange aktive år eieren har igjen med hunden sin.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Hvor gammel er hunden din?</li><li>Hvor lenge har dere hatt henne?</li><li>Hva er det fineste minnet ditt med henne?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <div class="qgroup-lbl">Over 5 år</div>
+          <ul class="qlist"><li>Visste du at hunden din er i det vi kaller fryktsonen? Det er nå leddene begynner å bli svake.</li><li>Har du lagt merke til at hun nøler i trappen, eller bruker lenger tid på å reise seg?</li><li>Gjør du noe i dag for å støtte leddene hennes?</li></ul>
+          <div class="qgroup-lbl">Under 5 år</div>
+          <ul class="qlist"><li>Du er heldig — du har sjansen til å forebygge før det skjer.</li><li>Hvor mange aktive år håper du på med henne?</li><li>Tenker du noe på forebygging av leddproblemer?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Forklar Type II-kollagen + lakseolje + kurkumin → leddstøtte → flere år med tur og lek. Bruk veterinærutviklet som autoritetsmarker. Avslutt med gratis prøvepakke-tilbudet.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Eieren som sier noe ekte emosjonelt om hva hunden betyr for dem.</li><li>Erkjennelse av at de ikke gjør noe for leddene i dag.</li><li>Aha-momentet om fryktsonen — 5-årsmarkøren rammer hardt.</li></ul></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K3</span>
+        <span class="c-headmain"><span class="c-name">2 Riktig = Gratis Pakke</span><span class="c-meta">Quiz challenge · MOFU · 45–60s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"Klarer du å nevne to tegn på dårlig tarmhelse hos hunden din? Vi skal teste kunnskapen til hundeeiere her i Oslo — og gjetter de riktig, vinner de en gratis pakke Collagen for Hund."<span class="stage">(vis pakken til kamera)</span></p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var gøy å se hvor mange som faktisk klarte det — og hvor mange som ble overrasket over svarene. Hvis du vil støtte hundens tarmhelse, prøv Collagen for Hund gratis i dag!"</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Tegn på dårlig tarmhelse hos hunder — som de fleste eiere ikke kjenner igjen som tarm-relatert.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Hei! Har du hørt om Collagen for Hund?</li><li>Klarer du å nevne to tegn på dårlig tarmhelse hos hunder?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Bra! Vond mage var et. Vet du om flere?</li><li>Hva med hunden din — gjør hun noe av dette du nettopp nevnte?</li><li>Var det noe på lista som overrasket deg?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Etter 2 svar — vinner pakken uansett. Sigbjørn lister opp de overraskende tegnene (kløe, poteslikking, røyting, lav energi) → eieren får et aha-moment. Bro: «Det er nettopp derfor Collagen for Hund finnes — for å bygge balansen tilbake i tarmen.»</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Eierens spontane reaksjon på «vent, hun gjør jo det».</li><li>Vinnerøyeblikket — får pakken.</li><li>Eier som blir educated på kamera, ikke pitchet.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Regel</div><p>Vær raus med hva som teller. Vi vil ha mange «ja, du klarte det!»-momenter. Strenghet dreper momentet.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K4</span>
+        <span class="c-headmain"><span class="c-name">Trick for Treat</span><span class="c-meta">Taste test + lek · TOFU · 45–60s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"I dag skal vi finne ut om hundene i parken kan noen triks, og om denne kapselen fylt med viktige næringsstoffer kan fungere som godbit."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var moro å se hvor mange hunder som elsket smaken av Collagen for Hund. Vil du gi hunden din en godbit som faktisk gjør noe godt, kan du teste Collagen for Hund gratis i dag!"</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Smak og hverdagsbruk — at kapselen elskes som godbit, ikke tas som «kosttilskudd».</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Kan hunden din noen triks?</li><li>Hvis hun gjør et trick som imponerer meg, får dere en gratis pakke Collagen for Hund.</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Tøft! I stedet for vanlig godbit — kan vi prøve dette?</li><li>Hva tror du dette er?</li><li>Liker hun den?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Eieren spør sannsynligvis hva det er. Sigbjørn: «Det er Collagen for Hund. Det er ikke bare en godbit — det er 7 aktive virkestoffer som støtter tarm, ledd, pels og immunforsvar. Hunder elsker smaken.» Walkthrough av benefits.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Hunden som spiser kapselen som godbit mens de gjør trikset — taste test i sanntid.</li><li>Eierens overraskelse over at det er et tilskudd og ikke en godbit.</li><li>Hunden som vil ha flere — naturlig sosialt bevis.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Plan B · hvis hunden nekter</div><p>Gi eieren pakken som «premie for forsøket» og pivoter: «Mange hunder elsker den — du kan teste hjemme. Du kan også åpne kapselen og blande i maten.» Bruk det som naturlig discovery-moment.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K5</span>
+        <span class="c-headmain"><span class="c-name">Kollagen for mennesker</span><span class="c-meta">Bridge via familiær · TOFU · 45–60s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"Mange tar jo kollagen som tilskudd — men vet de at hunden deres også kan ha godt av det? Det er det vi skal snakke med hundeeiere om i dag."</p></div>
+          <div class="hc cta" style="background:var(--paper-2);color:var(--ink-mute)"><div class="hc-lbl" style="color:var(--ink-mute)"><span class="hc-icon">—</span>Ingen egen CTA</div><p style="color:var(--ink-mute)">Dette konseptet bruker ikke en talking-head CTA. Avslutt naturlig via bro-til-produkt med gratis-pakke-tilbudet.</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>At kollagen er kjent for mennesker, og at samme prinsippet gjelder for hunder — bare med ekstra viktighet.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Tar du kollagen selv?</li><li>Har du hørt om kollagen — vet du hva det er godt for?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Akkurat — hår, hud, ledd, mage. Stemmer det godt med din erfaring?</li><li>Hva tror du — gjelder de samme prinsippene for hunder?</li><li>Visste du at hunder faktisk trenger mer kollagen i visse livsfaser enn mennesker gjør?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Eieren har allerede gjort 80% av argumentasjonen for deg. Sigbjørn: «Det er nettopp derfor vi laget Collagen for Hund — samme prinsipp som du tar selv, bare formulert for hunder. Veterinærutviklet, alle viktige ingredienser, første pakke er gratis.»</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Eieren som ramser opp kollagen-fordeler for mennesker (gull til hooks).</li><li>Aha-momentet når koblingen til hunden gjøres.</li><li>«Det gir jo helt mening» — eierens egen logikk gjør salget.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Backup-bruk</div><p>Dette konseptet kan være en fin backup om dere sliter med å finne nok hundeeiere som er med hunden sin — denne kan funke uten at de er med en hund.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="ch">
+      <summary>
+        <span class="c-knum">K6</span>
+        <span class="c-headmain"><span class="c-name">30 Dagers FaceTime</span><span class="c-meta">Testimonial pipeline · BOFU · To-delt</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook · Del 2</div><p>"For 30 dager siden møtte vi denne hundeeieren i parken og ga dem en pakke Collagen for Hund. I dag ringer vi for å høre hvordan det har gått."</p></div>
+          <div class="hc cta" style="background:var(--paper-2);color:var(--ink-mute)"><div class="hc-lbl" style="color:var(--ink-mute)"><span class="hc-icon">—</span>CTA fra samtalen</div><p style="color:var(--ink-mute)">CTA hentes fra den ekte FaceTime-refleksjonen. Avslutt med gratis-pakke-tilbudet etter at eieren har delt erfaringen sin.</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Det sterkeste konseptet i suiten. Leverer både gate-content og ekte testimonial-pipeline. Speiler perfekt produktets faktiske tilbud — gratis prøvepakke.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>(Brukes som tillegg etter K1, K2, K3 eller K4 — ikke som åpning.)</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Tilbudet · bro til vinkelen</div>
+          <ul class="qlist"><li>Jeg har et forslag.. Du får denne pakken helt gratis, prøver i 30 dager, og så ringer jeg deg på FaceTime — så snakker vi om hvordan det har fungert for dere. Er du med?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <div class="qgroup-lbl">Del 1 · på gata</div>
+          <p>Sigbjørn har en samtale i et av de andre konseptene. Når han identifiserer en eier som virker genuint interessert og hvor hunden har et tydelig symptom, gjør han tilbudet. Filmer «ja-momentet» + utveksling av kontaktinfo (samtykkeskjema må fylles ut).</p>
+          <div class="qgroup-lbl">Del 2 · FaceTime 30 dager senere</div>
+          <p>Sigbjørn ringer fra et naturlig miljø. Eieren viser hunden på kamera. Spørsmål: «Hva har du lagt merke til? Klør hun seg mindre? Mer energi? Bedre pels?» Naturlig, uskriptet samtale → ekte testimonial-content.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Ja-momentet på gata — eieren som blir overrasket og glad over tilbudet.</li><li>30 dager senere: ekte refleksjon over hva som har endret seg.</li><li>Hunden vist på kamera — visuell før/etter-effekt.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Mål antall tilbud</div><p>Sikt på 5–7 tilbud. Realistisk forventning: 60–70 % stiller opp på FaceTime. Det gir oss 3–5 ekte testimonialer fra dag 1.</p></div>
+        <div class="extra"><div class="ex-lbl">Plan B · ingen forskjell</div><p>Bruk det også. Det blir ærlig «I'm still on the journey»-content som føles ekte. Ikke skjul det — autentisitet er det vi selger.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ DEL 2 ARTROSHIELD ============ -->
+  <div class="brand-divider" id="artroshield">
+    <div class="bd-eyebrow rust">Del 2 · 11:30–14:00</div>
+    <div class="bd-title">ArtroShield</div>
+    <div class="bd-meta rust">7 unike videoer · 4 konsepter · seniorer og voksne barn</div>
+  </div>
+
+  <section style="padding-top:28px">
+    <h3 class="sec-sub" style="margin-top:0">Hva som er annerledes for ArtroShield</h3>
+    <p class="body">ArtroShield retter seg mot et helt annet publikum enn Collagen — primært <strong>seniorer 55+ med ledd-ubehag</strong>, samt <strong>voksne barn (25–40) som tenker på foreldrene sine</strong>. Dette endrer alt: hvem vi stopper, hvordan vi åpner, og hvordan vi snakker om produktet.</p>
+
+    <div class="callout warn">
+      <div class="ctitle">Compliance — kritisk for ArtroShield</div>
+      <p>ArtroShield har strenge regler for hva som kan sies. Sigbjørn skal <strong>aldri</strong> lede personen mot påstander om sykdom, kur eller behandling.</p>
+      <p><strong>Unngå:</strong> ord som smerter, store løfter om helbredning og medisinske resultater.</p>
+      <p><strong>Bruk i stedet:</strong> stivhet · ubehag · tyngre å bevege seg · trapper føles tyngre · bevege seg friere · føles lettere · støtter leddhelse · mange merker · kan oppleves · naturlig støtte</p>
+      <p><em>Hvis personen selv sier «artrose» eller «smerter» — det er greit, vi klipper det vekk i redigering. Men Sigbjørn må aldri introdusere disse ordene selv.</em></p>
+    </div>
+
+    <h3 class="sec-sub">De 4 konseptene</h3>
+    <p class="body">Færre konsepter enn Collagen, men bygd for å stacke tett. Hvert konsept er designet for å gli inn i et annet på samme person — særlig K1 og K4 som naturlig henger sammen. Egg-broen er den røde tråden gjennom alle.</p>
+    <table class="ovt">
+      <thead><tr><th>#</th><th>Konsept</th><th>Vinkel</th><th>Awareness</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Gå tur med meg</td><td>Walking interview, mobility-as-message</td><td><span class="badge mofu">MOFU</span></td></tr>
+        <tr><td>2</td><td>Eggeskall-utfordringen</td><td>Game + egg bridge reveal</td><td><span class="badge tofu">TOFU</span></td></tr>
+        <tr><td>3</td><td>Datter/sønn for foreldre</td><td>Voksent barn som kjøper</td><td><span class="badge mofu">MOFU</span></td></tr>
+        <tr><td>4</td><td>Hva har du prøvd?</td><td>Failed solutions → discovery</td><td><span class="badge bofu">MOFU/BOFU</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec-sub">Ingredienser — AS</h3>
+    <p class="body">Tabell over de viktigste ingrediensene du kan se over før hvert konsept, så du har noe å prate om om du blir spurt om innholdet og hva det hjelper mot.</p>
+    <table class="ingr">
+      <thead><tr><th>Ingrediens</th><th>Hva det er</th><th>Viktigste fordel å snakke om</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://artroshield.no/ovomet">OvoMet®</a> eggeskallmembran</td><td>Den naturlige hinnen inni eggeskallet — inneholder kollagen, elastin og hyaluronsyre</td><td>Hovedingrediensen. Naturlig kilde til byggesteiner kroppen bruker i leddene. De fleste spiser den aldri.</td></tr>
+        <tr><td>Udenaturert kollagen type II</td><td>Kollagen i sin naturlige, ubehandlede form</td><td>En av de viktigste byggesteinene i brusk og bindevev.</td></tr>
+        <tr><td>Hyaluronsyre</td><td>Stoff som finnes naturlig i ledd og bindevev</td><td>Forbindes med ledd og bevegelighet.</td></tr>
+        <tr><td>C-vitamin</td><td>Vitamin som bidrar til normal kollagendannelse</td><td>Støtter kroppens egen produksjon av kollagen i bindevev og brusk.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="concept-controls">
+      <button class="ctrl-btn" data-expand="as">Åpne alle konsepter</button>
+      <button class="ctrl-btn" data-collapse="as">Lukk alle</button>
+    </div>
+
+    <!-- AS CONCEPTS -->
+    <details class="concept" data-brand="as">
+      <summary>
+        <span class="c-knum">K1</span>
+        <span class="c-headmain"><span class="c-name">Gå tur med meg</span><span class="c-meta">Walking interview · MOFU · 60–90s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"I dag er vi ute i parken og går med turglade folk for å snakke om noe mange kjenner på med årene — at leddene ikke føles like lette som før."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var fint å høre hvor mye turene og aktivitet betyr for folk, og hvor lenge de håper å holde det gående. Vil du støtte leddene dine over tid, kan du teste ArtroShield gratis."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Glede ved å gå tur, hvor lenge de håper å holde det gående, og hvordan kroppen føles med årene. Selve settingen er meldingen — vi snakker om bevegelse mens vi beveger oss.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Unnskyld, hvor langt har du tenkt til å gå nå?</li><li>Kunne jeg gått sammen med deg og gjort et kort intervju underveis?</li><li>Går du ofte tur i parken her?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Hva betyr det for deg å komme deg ut på tur — hvordan kjennes det i kroppen etterpå?</li><li>Hvor lenge i livet håper du på å kunne gå sånne turer?</li><li>Merker du noen forskjell på hvordan kroppen føles nå mot for noen år siden?</li><li>Føles det noen ganger som om beina eller knærne ikke følger helt med?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Bridge til produkt skal være myk og samtale-basert. Sigbjørn forklarer i naturlig tone — ingen pitch, ingen «produktet hjelper deg». Bruk denne strukturen:</p>
+          <ul class="qlist"><li>Med årene merker mange at leddene ikke føles like lette som før — stivhet i knær, hofter, fingre. Det er bare en del av det å bli eldre. Men det finnes faktisk noe naturlig man kan ta for å støtte leddene over tid — har du hørt om eggeskallmembran?</li></ul>
+          <p>→ Forklar at eggeskallmembran er en naturlig kilde til byggesteiner kroppen bruker i leddene. → De fleste spiser aldri membranen, og du måtte spist veldig mange egg for å få nok. → Derfor finnes ArtroShield: én kapsel om dagen, med membranen i den mengden kroppen kan bruke, kombinert med vitamin C, vitamin D, hyaluronsyre og kollagen type II.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Senioren som åpent reflekterer over hvordan kroppen har endret seg med årene.</li><li>Et ekte ønske om å «holde det gående» — det er den emosjonelle kjernen.</li><li>Aha-momentet når egg-broen forklares — særlig «de fleste spiser jo aldri den hvite hinnen».</li><li>B-roll: føtter som går, hender som svinger, naturlig pust, smil.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Tempo</div><p>Gå rolig — seniorer setter pris på det, og det gir tid til naturlige pauser. Ikke trekk samtalen mer enn 5–7 minutter total gangtid, ellers blir det for mye råmateriale å klippe ned.</p></div>
+        <div class="extra"><div class="ex-lbl">Utstyr · kritisk</div><p>Sigbjørn trenger lavalier-mikrofon for at lyden skal være brukbar mens de går. Telefonmikrofon + vind i parken = uleselig audio. Sjekk med Amund før dagen.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="as">
+      <summary>
+        <span class="c-knum">K2</span>
+        <span class="c-headmain"><span class="c-name">Eggeskall-utfordringen</span><span class="c-meta">Game + egg bridge reveal · TOFU · 45–60s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"I dag har vi tatt med oss en bøtte og en haug med egg til parken. Oppgaven er enkel: treff bøtta med 2 av 5 egg og vinn en GRATIS pakke med ArtroShield."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det var gøy å se reaksjonen når folk fikk vite hvor mye effekt en enkel eggeskallmembran kan ha på leddhelsen. Om du vil støtte leddene dine, test ut ArtroShield GRATIS i 60 dager."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>En liten lekende konkurranse på gata: kast egg i en bøtte, vinn en gratis pakke. Det egentlige hooket er reveal-momentet hvor Sigbjørn knekker et egg og viser membranen — den mest visuelle introduksjonen til ArtroShield som finnes.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Hei! Har du lyst til å være med på en liten konkurranse? Hvis du klarer å kaste to av fem egg i denne bøtta, vinner du en premie. (Om de spør hva — si det er en slags overraskelse.)</li><li>Det er en eggekonkurranse — du skal prøve å treffe denne bøtta.</li><li>Vil du være med? Det tar 30 sekunder.</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Hvor ofte spiser du egg?</li><li>Hva er favoritt-måten å spise egg på?</li><li>Har du noen gang tenkt på hva som er inni eggeskallet — altså, det helt innerste laget?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Selve hooket. Etter konkurransen — og alle vinner uansett — tar Sigbjørn et av de knekte eggene, og viser den tynne hvite hinnen mellom skall og egg.</p>
+          <ul class="qlist"><li>Ser du denne hvite hinnen her? Det er det vi kaller eggeskallmembran. Det er en naturlig kilde til byggesteiner som kroppen bruker i leddene. Men de fleste spiser aldri den hinnen. Og du måtte spist veldig mange egg for å få nok av den. Derfor finnes ArtroShield — en kapsel om dagen, og du får membranen i den mengden kroppen kan bruke.</li></ul>
+          <p>Avslutter med å gi dem ArtroShield-pakken som gevinst.</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Konkurranse-øyeblikket — kast, treff, reaksjoner, latter. B-roll-gull.</li><li>Vinnerøyeblikket — overraskelsen over å få en pakke.</li><li>Det visuelle reveal-øyeblikket — egget som knekkes, fingeren som peker på membranen, ansiktet som ser overrasket ut.</li><li>«Visste du ikke det?»-momentet — den ekte uvitenheten som blir til ny kunnskap på kamera.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Props · kritisk</div><p>1 stor plastbøtte (10–15L) · ca. 15 egg (lettere å håndtere, mindre søl, flere kast per person) · papir / kjøkkenruller for søl · presenning eller plastduk på bakken under bøtta · 7–10 ArtroShield-pakker som premie.</p></div>
+        <div class="extra"><div class="ex-lbl">Spilleregler</div><p>2 av 5 (ikke 3 av 5) — vi vil ha høy vinnerrate. Alle vinner pakken uansett etter reveal-demoen, men spillet er framingen. Hvis noen virkelig sliter, juster reglene løpende, som å bevege bøtta nærmere dem.</p></div>
+        <div class="extra"><div class="ex-lbl">Lokasjon i parken</div><p>Plenen ved Monolitten eller åpne områder vest. Trenger ca. 2x3 meters plass. Ikke på asfalt — eggene knuses for hardt. Mykt gress = lykke.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="as">
+      <summary>
+        <span class="c-knum">K3</span>
+        <span class="c-headmain"><span class="c-name">Datter/sønn for foreldre</span><span class="c-meta">Voksent barn som kjøper · MOFU · 60–90s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"Hva gjør du for å sørge for at leddene dine holder seg sunne og friske i årene som kommer? Vi har tatt turen ut i Oslo for å snakke med folk om nettopp dette."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Det ble noen fine, ærlige samtaler om hvor mye foreldrene betyr i livene til folk. Vil du gi mamma eller pappa litt ekstra støtte til leddene, kan du bestille hjem en GRATIS pakke i dag."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Et helt annet publikum — voksne barn (25–40) som tenker på foreldrene sine. Den emosjonelle vinkelen om hvor lenge man får ha foreldrene aktive og friske, og hvor mye det betyr at de kan være tilstede for barnebarn, høytider, hverdager. Naturlig gave-framing: «ta dette med hjem til mamma».</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Heisann, vi kommer fra ArtroShield, har du hørt om det? (forklar litt kort rundt hva det er). Kunne du vært med og svart på et par enkle spørsmål?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Hvor gamle er foreldrene dine?</li><li>Hvordan er foreldrene dine i hverdagen nå — er de like aktive som de pleide?</li><li>Går mamma eller pappa fortsatt på tur, jobber i hagen, sånn type ting?</li><li>Har du merket at de har begynt å ta det litt roligere de siste årene?</li><li>Hva tenker du om de neste 10, 20 årene — håper du at de holder seg friske?</li><li>Gjør de noe for å støtte leddhelsen sin i dag, så vidt du vet?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Bridge skal være varm og familieorientert, ikke salgsfokusert. Naturlig flyt:</p>
+          <ul class="qlist"><li>Det vi vet er at fra 50-årene og oppover, så endrer leddene seg gradvis. Mange merker at det blir litt tyngre i trappa, eller å reise seg fra sofaen. Det er bare alder. Men det er noe naturlig man kan ta for å støtte leddene tidlig — har du hørt om eggeskallmembran? Det er en naturlig kilde til det leddene bruker. ArtroShield er en kapsel om dagen med membranen i — perfekt å gi til foreldrene dine slik at de kan holde seg aktive litt lenger.</li></ul>
+          <p>→ Sigbjørn gir dem en pakke å ta med hjem til mor eller far. «Du tar denne med deg — helt gratis, ingen forpliktelse. Bare gi det til henne og se hva hun/han synes.»</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Ekte emosjonell refleksjon om hva foreldrene betyr.</li><li>Spesifikke små observasjoner — «pappa nøler litt mer i trappa nå», «mamma sitter lenger i hagen før hun reiser seg».</li><li>Aha-momentet om at de ikke gjør noe for foreldrenes ledd i dag.</li><li>Gave-mottak-øyeblikket — den fysiske handlingen av å ta i mot pakken på vegne av forelder.</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Tone · viktig</div><p>Aldri «du burde». Aldri «foreldrene dine bør». Hold det åpent og spørrende: «Hva tror du?», «Har du tenkt på det?». Voksne barn er stolte av foreldrene sine og blir defensive hvis det føles som vi sier de gjør for lite.</p></div>
+        <div class="extra"><div class="ex-lbl">Hvem stoppe</div><p>25–40-åringer som virker familieforankret — barnevogn, gå-tur uten hund, klassisk søndagstur-energi. Ikke folk som ser ut som de haster forbi på jobb-pause.</p></div>
+      </div>
+    </details>
+
+    <details class="concept" data-brand="as">
+      <summary>
+        <span class="c-knum">K4</span>
+        <span class="c-headmain"><span class="c-name">Hva har du prøvd?</span><span class="c-meta">Failed solutions → discovery · MOFU/BOFU · 60–90s</span></span>
+        <span class="c-chev"></span>
+      </summary>
+      <div class="c-body">
+        <div class="divider"></div>
+        <div class="hookcta">
+          <div class="hc hook"><div class="hc-lbl"><span class="hc-icon">🎬</span>Talking-head hook</div><p>"I dag snakker vi med folk over 50 om alt de har prøvd opp gjennom årene for å holde leddene fleksible og friske — og om noe faktisk har funket."</p></div>
+          <div class="hc cta"><div class="hc-lbl"><span class="hc-icon">📣</span>Talking-head CTA</div><p>"Er du lei av å prøve ting som ikke funker for leddene dine? Nå kan du teste ArtroShield gratis og se effekten selv."</p></div>
+        </div>
+        <div class="c-section"><div class="c-lbl">Tematikk</div><p>Den proven vinklen i ArtroShield-kontoen — «jeg har prøvd alt mulig opp gjennom årene». Vi får senioren til å liste opp ting de har testet (fysio, kremer, øvelser, tabletter), reflektere over hva som fungerte eller ikke, og lande i discovery-øyeblikket: eggeskallmembran. Dette er skeptiker-til-troende-buen som driver Winning UGC #3.</p></div>
+        <div class="c-section"><div class="c-lbl">Startspørsmål · bryt isen</div>
+          <ul class="qlist"><li>Hei, har du to minutter? Vi snakker med folk over 50 om hva de gjør for å holde seg i form med årene. Hva har du prøvd opp gjennom årene?</li><li>Hva pleier du å gjøre for å holde deg i bevegelse?</li><li>Har du noen rutiner som funker for deg nå du har blitt litt eldre?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Midspørsmål · bro til vinkelen</div>
+          <ul class="qlist"><li>Hva har du testet før — fysio, kremer, øvelser, tilskudd?</li><li>Hva fungerte? Hva fungerte ikke?</li><li>Føler du at det var noe som faktisk gjorde en forskjell?</li><li>Er du skeptisk til den typen tilskudd som finnes der ute?</li></ul></div>
+        <div class="c-section"><div class="c-lbl">Bro til produkt</div>
+          <p>Discovery-bro. Når senioren har snakket ut om alt de har prøvd, planter Sigbjørn membranen som noe nytt og annerledes:</p>
+          <ul class="qlist"><li>Du, det er faktisk en ting som er ganske annerledes som mange ikke har hørt om — har du hørt om eggeskallmembran? Den hvite hinnen som sitter inni eggeskallet, er en naturlig kilde til byggesteiner kroppen bruker i leddene. De fleste spiser den aldri. ArtroShield er laget av nettopp denne membranen, kombinert med vitamin C, D, hyaluronsyre og kollagen type II. Det er ikke en quick fix — det tar gjerne noen uker — men mange merker at det blir lettere i hverdagen.</li></ul>
+          <p>Avslutt med gratis prøvepakke. Hvis senioren er en ekte skeptiker — utnytt det. «Du virker skeptisk, og det forstår jeg helt. Bare ta en pakke gratis og se selv. Hvis det ikke gjør noe, så er det det.»</p></div>
+        <div class="c-section"><div class="c-lbl">Hva vi vil ha ut av samtalen</div>
+          <ul class="want"><li>Senioren som ærlig lister opp ting de har testet — fysio, kremer, tabletter. Den listen er bevis i seg selv.</li><li>Et frustrert eller resignert øyeblikk: «jeg har prøvd alt mulig.»</li><li>Skeptisismen — «jeg tror egentlig ikke på sånt». Det er gull. Skeptikere som åpner seg er den sterkeste typen testimonial.</li><li>Aha-momentet ved membran-broen — «det har jeg aldri hørt om».</li></ul></div>
+        <div class="extra"><div class="ex-lbl">Compliance · viktig</div><p>Sigbjørn skal aldri spørre «har du smerter?». Spør i stedet «hvordan opplever du kroppen din nå om dagen?» eller «hva gjør du for å holde deg i form?». Hvis senioren selv sier «smerter» er det ok, vi klipper det vekk i redigering. Men det skal aldri komme fra Sigbjørn.</p></div>
+        <div class="extra"><div class="ex-lbl">Stack med K1</div><p>Dette konseptet stacker naturlig på toppen av K1 (Gå tur med meg). Når senioren har snakket om turglede og kropps-endringer, gli over til «hva har du prøvd opp gjennom årene?» — det gir to videoer fra én person.</p></div>
+        <div class="extra"><div class="ex-lbl">«Sluttet å ta det»-vinkelen</div><p>Hvis du møter en senior som faktisk har tatt et tilskudd før og sluttet — grav i det. «Hva skjedde da du sluttet? Merket du noe?» Det er den sterkeste typen bevis i kategorien.</p></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 05 PROPS ============ -->
+  <section id="props">
+    <div class="sec-head"><span class="sec-num">05</span><span class="sec-name">Props og logistikk</span></div>
+    <h2 class="sec-title">Det dere må ha med dere</h2>
+
+    <div class="sub-lbl">Felles for begge merker</div>
+    <ul class="clean">
+      <li><strong>2x nøytrale og vanlige gensere/jakker for Sigbjørn</strong> — for å bytte mellom Collagen- og ArtroShield-halvdelene.</li>
+      <li><strong>Lavalier-mikrofon til Sigbjørn</strong> — kritisk for walking-konseptet (AS K1), nyttig hele dagen.</li>
+      <li><strong>Penn + notatbok</strong> — kameramannen noterer per intervju (sjekkliste-bruk).</li>
+      <li><strong>Telefon med FaceTime klar + samtykkeskjema</strong> — for Collagen K6-pipeline, ca. 10 stk.</li>
+    </ul>
+    <div class="sub-lbl" style="color:var(--ch)">Collagen for Hund-spesifikt</div>
+    <ul class="clean green">
+      <li><strong>Collagen for Hund-produktbokser</strong> — ca. 5–10 pakker. Til K3, K4 og K6.</li>
+      <li><strong>Printet «3 tegn på dårlig tarmhelse»-plakat</strong> — A4 eller A3. Til K1 hvis Sigbjørn vil bruke som visuell anchor.</li>
+    </ul>
+    <div class="sub-lbl" style="color:var(--as)">ArtroShield-spesifikt</div>
+    <ul class="clean rust">
+      <li><strong>ArtroShield-produktbokser</strong> — ca. 10–15 pakker. Brukes som premie i K2 og som gave i K3 og K4.</li>
+      <li><strong>Stor plastbøtte (10–15L)</strong> — til Eggeskall-utfordringen (K2).</li>
+      <li><strong>Egg</strong> — ca. 30 stk.</li>
+      <li><strong>Plastduk / presenning</strong> — under bøtta i K2 for søl-håndtering.</li>
+      <li><strong>Papir / kjøkkenruller</strong> — for søl og fingre etter membran-demoen.</li>
+    </ul>
+
+    <h3 class="sec-sub">Bekledning</h3>
+    <p class="body">Sigbjørn skal se ut som en naturlig peer — hverdagsklær, ikke logo-merket. Tenk varm jakke hvis det er kjølig, ingen overdrevne plagg. For Collagen-delen: hundeeier-tonen. For ArtroShield-delen: «folk som snakker med folk»-tonen. Bytte av genser i pausen er for å unngå at samme outfit dukker opp for begge merkene.</p>
+
+    <h3 class="sec-sub">Hvis det går for tregt</h3>
+    <p class="body">Hvis dere etter 30 minutter ikke har 2 ferdige intervjuer, flytt dere innenfor parken til et nytt område. Hovedsti til Monolitten, eller motsatt vei. Forskjellig område = nye eiere, nye samtaler. Ikke gå tilbake til samme sti der dere har stoppet folk allerede.</p>
+
+    <div class="callout">
+      <div class="ctitle">Kvalitet før kvantitet</div>
+      <p>Vi vil heller ha 7 sterke unike videoer fra 4 personer, enn 7 svake videoer fra 14 personer. Hvis Sigbjørn merker at en samtale ikke fungerer — avslutt vennlig og gå videre. Ikke prøv å redde et dødt intervju. Push heller på mange konsepter på gode intervjuobjekter.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 ETTER ============ -->
+  <section id="etter">
+    <div class="sec-head"><span class="sec-num">06</span><span class="sec-name">Etter innspilling</span></div>
+    <h2 class="sec-title">Suksessmål</h2>
+    <div class="grid2">
+      <div class="minicard" style="border-left:4px solid var(--ch)">
+        <h4 style="color:var(--ch)">Collagen-delen</h4>
+        <ul class="clean green" style="margin:8px 0 0">
+          <li>7 ferdige videoer levert.</li>
+          <li>Minst 3 «wow»-momenter notert som hook-kandidater.</li>
+          <li>Mashup-materiale klart for 2–3 ekstra klipp på toppen av 7-pakken.</li>
+          <li>Ferdig 11:00 — slik at ArtroShield-delen får full tid.</li>
+        </ul>
+      </div>
+      <div class="minicard" style="border-left:4px solid var(--as)">
+        <h4 style="color:var(--as)">ArtroShield-delen</h4>
+        <ul class="clean rust" style="margin:8px 0 0">
+          <li>7 ferdige videoer levert.</li>
+          <li>Minst 1 sterk egg-reveal-take på kamera (K2 eller K1) — dette er hero-shotet.</li>
+          <li>Minst 1 voksen-barn-take (K3) for å diversifisere målgruppene.</li>
+          <li>Minst 2 «hva har du prøvd»-takes med rik failed-solutions-list (K4) for mashup-bruk.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Brief utarbeidet av Curve · Pharma Norge · Collagen for Hund + ArtroShield<br>
+    Innspilling: Oslo · Frognerparken · 09:00–14:00 · Sigbjørn + Amund
+  </footer>
+
+</div>
+
+<script>
+  // Expand / collapse all per brand
+  document.querySelectorAll('[data-expand]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const brand = btn.getAttribute('data-expand');
+      document.querySelectorAll('.concept[data-brand="'+brand+'"]').forEach(c => c.open = true);
+    });
+  });
+  document.querySelectorAll('[data-collapse]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const brand = btn.getAttribute('data-collapse');
+      document.querySelectorAll('.concept[data-brand="'+brand+'"]').forEach(c => c.open = false);
+    });
+  });
+
+  // Active nav highlight on scroll
+  const navLinks = [...document.querySelectorAll('.topnav a')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(a => a.style.background = a.getAttribute('href') === '#'+id ? 'var(--paper-2)' : '');
+        navLinks.forEach(a => a.style.color = a.getAttribute('href') === '#'+id ? 'var(--ink)' : '');
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
